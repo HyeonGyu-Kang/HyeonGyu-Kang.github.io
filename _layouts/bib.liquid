@@ -175,6 +175,13 @@
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
+    <!-- Published venues show their abbreviation (e.g. "ICLR 2026"); the full name stays as a tooltip -->
+    {% assign venue_sep = ', ' %}
+    {% if entry.abbr and entry.preprint != 'true' %}
+      {% assign venue_full = entry.booktitle | default: entry.journal %}
+      {% capture entrytype %}<em title="{{ venue_full | escape }}">{{ entry.abbr }}</em>{% endcapture %}
+      {% assign venue_sep = ' ' %}
+    {% endif %}
     {% assign entrymonth = '' %}
     {% if entry.month %}
       {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
@@ -194,7 +201,7 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}{{ venue_sep }}{% endif %}{{ entrymonth | strip }}{% if entrymonth != "" %} {% endif %}{{ entryyear | strip }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>

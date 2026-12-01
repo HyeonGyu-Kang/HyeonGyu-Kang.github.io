@@ -219,3 +219,47 @@
   margin-top: 1.5rem;
   font-size: 1.25rem;
 }
+
+// Each publication sits in its own card
+.publications ol.bibliography > li {
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.25rem 0.6rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .title {
+    margin-bottom: 0.2rem;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .author,
+  .periodical {
+    font-size: 0.925rem;
+  }
+
+  .periodical {
+    margin-top: 0.2rem;
+    color: var(--global-text-color-light);
+
+    em {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--global-text-color);
+    }
+  }
+
+  div.abstract.hidden,
+  div.award.hidden {
+    border-color: transparent;
+  }
+}

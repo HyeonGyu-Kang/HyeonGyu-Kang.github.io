@@ -3,9 +3,20 @@
     {% bibliography --group_by none --query @*[selected=true]* %}
   </div>
   <div class="pub-pane" data-pane="all" hidden>
-    <h3 class="bibliography-section">Preprints</h3>
-    {% bibliography --group_by none --query @*[preprint=true] %}
-    <h3 class="bibliography-section">Conference & Journal Papers</h3>
-    {% bibliography --query @*[preprint!=true] %}
+    {% capture pub_section %}{% bibliography --group_by none --query @*[preprint=true] %}{% endcapture %}
+    {% if pub_section contains '<li' %}
+      <h3 class="bibliography-section">Preprints</h3>
+      {{ pub_section }}
+    {% endif %}
+    {% capture pub_section %}{% bibliography --query @inproceedings[preprint!=true] %}{% endcapture %}
+    {% if pub_section contains '<li' %}
+      <h3 class="bibliography-section">Conference Papers</h3>
+      {{ pub_section }}
+    {% endif %}
+    {% capture pub_section %}{% bibliography --query @article[preprint!=true] %}{% endcapture %}
+    {% if pub_section contains '<li' %}
+      <h3 class="bibliography-section">Journal Papers</h3>
+      {{ pub_section }}
+    {% endif %}
   </div>
 </div>

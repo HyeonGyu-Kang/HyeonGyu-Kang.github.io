@@ -15,12 +15,22 @@ nav_order: 2
 
 <div class="publications">
 
+{% capture pub_section %}{% bibliography --group_by none --query @*[preprint=true] %}{% endcapture %}
+{% if pub_section contains '<li' %}
 <h2 class="bibliography-section">Preprints</h2>
+{{ pub_section }}
+{% endif %}
 
-{% bibliography --group_by none --query @*[preprint=true] %}
+{% capture pub_section %}{% bibliography --query @inproceedings[preprint!=true] %}{% endcapture %}
+{% if pub_section contains '<li' %}
+<h2 class="bibliography-section">Conference Papers</h2>
+{{ pub_section }}
+{% endif %}
 
-<h2 class="bibliography-section">Conference & Journal Papers</h2>
-
-{% bibliography --query @*[preprint!=true] %}
+{% capture pub_section %}{% bibliography --query @article[preprint!=true] %}{% endcapture %}
+{% if pub_section contains '<li' %}
+<h2 class="bibliography-section">Journal Papers</h2>
+{{ pub_section }}
+{% endif %}
 
 </div>
