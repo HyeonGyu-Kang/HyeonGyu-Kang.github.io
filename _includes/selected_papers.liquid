@@ -1,3 +1,11 @@
 <div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+  <div class="pub-pane" data-pane="selected">
+    {% bibliography --group_by none --query @*[selected=true]* %}
+  </div>
+  <div class="pub-pane" data-pane="all" hidden>
+    <h3 class="bibliography-section">Preprints</h3>
+    {% bibliography --group_by none --query @*[preprint=true] %}
+    <h3 class="bibliography-section">Conference & Journal Papers</h3>
+    {% bibliography --query @*[preprint!=true] %}
+  </div>
 </div>

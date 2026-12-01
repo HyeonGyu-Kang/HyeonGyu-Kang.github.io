@@ -17,6 +17,18 @@ $(document).ready(function () {
   });
   $("a").removeClass("waves-effect waves-light");
 
+  // switch between selected and all publications on the home page
+  $(".pub-toggle-btn").click(function () {
+    const pane = $(this).data("pane");
+    $(".pub-toggle-btn").each(function () {
+      const isActive = $(this).data("pane") === pane;
+      $(this).toggleClass("active", isActive).attr("aria-pressed", isActive);
+    });
+    $(".pub-pane").each(function () {
+      $(this).prop("hidden", $(this).data("pane") !== pane);
+    });
+  });
+
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
     // remove related publications years from the TOC

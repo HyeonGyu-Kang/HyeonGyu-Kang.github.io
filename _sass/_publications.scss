@@ -187,3 +187,35 @@
 .citation-number {
   color: var(--global-theme-color);
 }
+
+// Home page: switch between selected and all publications
+.pub-toggle {
+  .pub-toggle-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+    }
+
+    &.active {
+      color: var(--global-text-color);
+    }
+  }
+
+  .pub-toggle-sep {
+    margin: 0 0.4rem;
+    color: var(--global-divider-color);
+  }
+}
+
+.publications h3.bibliography-section {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
