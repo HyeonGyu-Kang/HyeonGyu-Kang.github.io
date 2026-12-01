@@ -5,16 +5,16 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
+        <span class="font-weight-bold">
+          {{- site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name -}}
+        </span>
       {% else %}
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
+    <!-- Profile image floats beside the subtitle so their tops line up -->
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
@@ -37,12 +37,29 @@ layout: default
         {% endif %}
       </div>
     {% endif %}
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
 
-    <div class="clearfix">{{ content }}</div>
+  <article>
+    <div class="clearfix">
+      {{ content }}
+
+      <!-- Social icons, right below the bio -->
+      {% if page.social %}
+        <div class="social social-inline">
+          {% if page.email_text %}
+            <span class="contact-email">{{ page.email_text }}</span>
+          {% endif %}
+          <div class="contact-icons">{% social_links %}</div>
+
+          <div class="contact-note">{{ site.contact_note }}</div>
+        </div>
+      {% endif %}
+    </div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
+      <h2 class="section-title">
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
       {% include news.liquid limit=true %}
@@ -50,7 +67,7 @@ layout: default
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
+      <h2 class="section-title">
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
       </h2>
       {% include latest_posts.liquid %}
@@ -58,21 +75,26 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2 class="pub-toggle">
-        <button type="button" class="pub-toggle-btn active" data-pane="selected" aria-pressed="true">Selected Publications</button>
-        <span class="pub-toggle-sep">/</span>
-        <button type="button" class="pub-toggle-btn" data-pane="all" aria-pressed="false">Publications</button>
+      <h2 class="section-title">
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
       </h2>
+      <div class="pub-toggle">
+        <button type="button" class="pub-toggle-btn active" data-pane="selected" aria-pressed="true">Selected</button>
+        <button type="button" class="pub-toggle-btn" data-pane="all" aria-pressed="false">All</button>
+      </div>
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
+    <!-- Education -->
+    {% if page.education %}
+      <h2 class="section-title">Education</h2>
+      {% include education.liquid %}
+    {% endif %}
 
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+    <!-- Honors & Awards -->
+    {% if page.honors %}
+      <h2 class="section-title">Honors &amp; Awards</h2>
+      {% include honors.liquid %}
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}

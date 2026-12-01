@@ -188,16 +188,27 @@
   color: var(--global-theme-color);
 }
 
-// Home page: switch between selected and all publications
+// Home page: "Selected / All" switch under the Publications heading
 .pub-toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding: 0.2rem;
+  background-color: var(--global-divider-color);
+  border-radius: 0.5rem;
+
   .pub-toggle-btn {
-    padding: 0;
+    padding: 0.2rem 0.9rem;
     border: 0;
+    border-radius: 0.35rem;
     background: none;
-    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--global-text-color-light);
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
 
     &:hover,
     &:focus-visible {
@@ -205,19 +216,15 @@
     }
 
     &.active {
+      background-color: var(--global-card-bg-color);
       color: var(--global-text-color);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     }
-  }
-
-  .pub-toggle-sep {
-    margin: 0 0.4rem;
-    color: var(--global-divider-color);
   }
 }
 
-.publications h3.bibliography-section {
-  margin-top: 1.5rem;
-  font-size: 1.25rem;
+.pub-toggle + .publications {
+  margin-top: 1rem;
 }
 
 // Each publication sits in its own card
@@ -248,18 +255,77 @@
   }
 
   .periodical {
-    margin-top: 0.2rem;
+    margin-top: 0.3rem;
     color: var(--global-text-color-light);
+  }
+
+  // Venue and year in a grey pill, e.g. "ICLR 2026"
+  .venue-tag {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    background-color: var(--global-divider-color);
+    border-radius: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--global-text-color);
 
     em {
       font-style: normal;
-      font-weight: 600;
-      color: var(--global-text-color);
+    }
+  }
+
+  // Additional tags (workshop, award), shown next to the main venue
+  .venue-tag-secondary {
+    margin-left: 0.3rem;
+  }
+
+  a.venue-tag {
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    // Small "opens elsewhere" arrow marks the tag as a link
+    i {
+      margin-left: 0.2rem;
+      font-size: 0.7rem;
+      color: var(--global-theme-color);
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      box-shadow: inset 0 0 0 1px var(--global-theme-color);
     }
   }
 
   div.abstract.hidden,
   div.award.hidden {
     border-color: transparent;
+  }
+}
+
+// Keep each author's name on one line so wrapping only happens between authors
+.publications .author .author-name {
+  white-space: nowrap;
+}
+
+// Publication number in front of the title, e.g. "[C1]"
+.publications .title .pub-num {
+  margin-right: 0.15rem;
+  color: var(--global-theme-color);
+}
+
+// Home page section headings ("News", "Publications") with a rule to the right
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--global-divider-color);
   }
 }

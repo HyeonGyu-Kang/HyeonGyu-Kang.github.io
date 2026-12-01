@@ -1,0 +1,4 @@
+# Institution name (exactly as written in _data/cv.yml) → logo file in assets/img/logos/.
+# Kept outside cv.yml because the RenderCV schema rejects unknown keys.
+"Korea Advanced Institute of Science and Technology (KAIST)": kaist.png
+"Korea University": korea_university.svg

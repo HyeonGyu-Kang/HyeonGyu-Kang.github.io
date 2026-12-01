@@ -13,6 +13,10 @@
   url: https://neurips.cc/
   color: "#6f42c1"
 
+"AAAI":
+  url: https://aaai.org/
+  color: "#c0392b"
+
 "WSDM":
   url: https://www.wsdm-conference.org/
   color: "#b0022a"

@@ -9,13 +9,13 @@ cv:
 
   sections:
     Education:
-      - institution: KAIST
+      - institution: Korea Advanced Institute of Science and Technology (KAIST)
         location: Daejeon, South Korea
         url: https://gsds.kaist.ac.kr/
         area: Data Science
         degree: M.S.
         start_date: 2025-02
-        end_date: present
+        end_date: 2027-02
       - institution: Korea University
         location: Seoul, South Korea
         url: https://www.korea.ac.kr/
@@ -23,3 +23,8 @@ cv:
         degree: B.S.
         start_date: 2018-02
         end_date: 2025-02
+    Honors and Awards:
+      - name: Qualcomm Innovation Fellowship Korea (QIFK) 2026 Winner
+        date: 2026-11
+      - name: 2nd Place, DACON NH Investment Big Data Competition
+        date: 2024-11

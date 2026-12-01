@@ -46,9 +46,15 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title">
+      {% if entry.pubnum %}
+        <!-- `pubnum` BibTeX field: C = conference, J = journal, P = preprint -->
+        <span class="pub-num">[{{ entry.pubnum }}]</span>
+      {% endif %}
+      {{ entry.title }}
+    </div>
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -84,23 +90,25 @@
           {%- endif %}
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {% endif %}
-        {%- if author_is_self -%}
-          <em>
-            {{- author.first }}
-            {{ author_last_html -}}
-          </em>
-        {%- else -%}
-          {%- if coauthor_url -%}
-            <a href="{{ coauthor_url }}">
+        <span class="author-name">
+          {%- if author_is_self -%}
+            <em>
               {{- author.first }}
               {{ author_last_html -}}
-            </a>
+            </em>
           {%- else -%}
-            {{- author.first }}
-            {{ author_last_html -}}
-          {% endif %}
-        {%- endif -%}
-      {% endfor %}
+            {%- if coauthor_url -%}
+              <a href="{{ coauthor_url }}">
+                {{- author.first }}
+                {{ author_last_html -}}
+              </a>
+            {%- else -%}
+              {{- author.first }}
+              {{ author_last_html -}}
+            {% endif %}
+          {%- endif -%}
+        </span>
+      {%- endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
       {%- assign more_authors_hide = more_authors | append: ' more author' -%}
@@ -181,6 +189,10 @@
       {% assign venue_full = entry.booktitle | default: entry.journal %}
       {% capture entrytype %}<em title="{{ venue_full | escape }}">{{ entry.abbr }}</em>{% endcapture %}
       {% assign venue_sep = ' ' %}
+    {% elsif entry.preprint == 'true' and entry.journal %}
+      <!-- Preprints drop the arXiv identifier: "arXiv preprint arXiv:2610.21125" -> "arXiv preprint" -->
+      {% capture entrytype %}<em>{{ entry.journal | regex_replace: '\s*arXiv:\S+', '' }}</em>{% endcapture %}
+      {% assign venue_sep = ' ' %}
     {% endif %}
     {% assign entrymonth = '' %}
     {% if entry.month %}
@@ -203,7 +215,22 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}{{ venue_sep }}{% endif %}{{ entrymonth | strip }}{% if entrymonth != "" %} {% endif %}{{ entryyear | strip }}{% endcapture %}
     <div class="periodical">
-      {{ periodical | strip }}
+      <span class="venue-tag">{{ periodical | strip }}</span>
+      {% if entry.workshop %}
+        <!-- Optional `workshop` BibTeX field: an earlier or additional workshop venue -->
+        <span class="venue-tag venue-tag-secondary">{{ entry.workshop }}</span>
+      {% endif %}
+      {% if entry.honor %}
+        <!-- Optional `honor` (+ `honor_url`) BibTeX fields: an award or fellowship tied to this paper -->
+        {% if entry.honor_url %}
+          <a class="venue-tag venue-tag-secondary" href="{{ entry.honor_url }}" target="_blank" rel="noopener">
+            {{- entry.honor }}
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        {% else %}
+          <span class="venue-tag venue-tag-secondary">{{ entry.honor }}</span>
+        {% endif %}
+      {% endif %}
     </div>
     <div class="periodical">
       {{ entry.note | strip }}

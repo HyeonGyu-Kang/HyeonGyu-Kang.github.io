@@ -1,0 +1,14 @@
+{% comment %} Honors & Awards list for the home page, read from the "Honors and Awards" section of _data/cv.yml {% endcomment %}
+<ul class="education-list">
+  {% for item in site.data.cv.cv.sections['Honors and Awards'] %}
+    <li class="education-item">
+      <div class="education-main">
+        <div class="education-institution">{{ item.name }}</div>
+        {% if item.summary %}
+          <div class="education-degree">{{ item.summary }}</div>
+        {% endif %}
+      </div>
+      <div class="education-meta">{{ item.date | append: '-01' | date: '%b %Y' }}</div>
+    </li>
+  {% endfor %}
+</ul>

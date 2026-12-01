@@ -259,3 +259,94 @@ ul.task-list input[type="checkbox"] {
 .d2h-diff-table {
   position: relative;
 }
+
+// Home page: smaller profile image, nudged so its top edge meets the top of the subtitle text
+@media (min-width: 576px) {
+  .post-header .profile {
+    width: 26%;
+    margin-top: 0.3rem;
+  }
+}
+
+// Home page: compact, left-aligned social icons right below the bio
+.social.social-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+  text-align: left;
+
+  .contact-email {
+    color: var(--global-text-color-light);
+  }
+
+  .contact-note:empty {
+    display: none;
+  }
+
+  .contact-icons {
+    font-size: 1.75rem;
+
+    a {
+      margin-right: 0.6rem;
+
+      img {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-bottom: 0;
+      }
+
+      svg {
+        width: 1.6rem;
+        height: 1.75rem;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Home page: education list
+.education-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  .education-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .education-logo {
+    flex-shrink: 0;
+    // Wide enough for horizontal wordmarks; tall crests are centred inside
+    width: 5.5rem;
+    height: 3rem;
+    padding: 0.2rem 0.4rem;
+    // White backing keeps dark logos legible in dark mode
+    background-color: #fff;
+    border-radius: 0.4rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .education-main {
+    flex: 1;
+  }
+
+  .education-institution {
+    font-weight: bold;
+  }
+
+  .education-meta {
+    flex-shrink: 0;
+    text-align: right;
+    color: var(--global-text-color-light);
+  }
+}
