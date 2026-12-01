@@ -57,7 +57,19 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/the_godfather/";
-            },},{id: "projects-project-1",
+            },},{id: "news-two-papers-accepted-to-iclr-2026-brazil",
+          title: 'Two papers accepted to ICLR 2026 :brazil:',
+          description: "",
+          section: "News",},{id: "news-two-papers-accepted-to-neurips-2026-australia",
+          title: 'Two papers accepted to NeurIPS 2026 :australia:',
+          description: "",
+          section: "News",},{id: "news-selected-as-a-qualcomm-innovation-fellowship-korea-qifk-2026-winner",
+          title: 'Selected as a Qualcomm Innovation Fellowship Korea (QIFK) 2026 Winner',
+          description: "",
+          section: "News",},{id: "news-one-paper-accepted-to-aaai-2027-canada",
+          title: 'One paper accepted to AAAI 2027 :canada:',
+          description: "",
+          section: "News",},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
           section: "Projects",handler: () => {
@@ -113,13 +125,6 @@ ninja.data = [{
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/introduction-to-machine-learning/";
             },},{
-        id: 'social-email',
-        title: 'email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%6B%68%67%32%30%30%30%76@%6B%61%69%73%74.%61%63.%6B%72", "_blank");
-        },
-      },{
         id: 'social-scholar',
         title: 'Google Scholar',
         section: 'Socials',
@@ -127,11 +132,11 @@ ninja.data = [{
           window.open("https://scholar.google.com/citations?user=nS-33-wAAAAJ", "_blank");
         },
       },{
-        id: 'social-github',
-        title: 'GitHub',
+        id: 'social-linkedin',
+        title: 'LinkedIn',
         section: 'Socials',
         handler: () => {
-          window.open("https://github.com/HyeonGyu-Kang", "_blank");
+          window.open("https://www.linkedin.com/in/hgkang-678a98339", "_blank");
         },
       },{
       id: 'light-theme',
