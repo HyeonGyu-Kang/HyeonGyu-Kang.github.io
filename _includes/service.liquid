@@ -1,0 +1,11 @@
+{% comment %} Academic Service list for the home page, read from the "Academic Service" section of _data/cv.yml {% endcomment %}
+<ul class="education-list">
+  {% for item in site.data.cv.cv.sections['Academic Service'] %}
+    <li class="education-item">
+      <div class="education-main">
+        <span class="education-institution">{{ item.label }}</span>
+        <span class="service-details">{{ item.details }}</span>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

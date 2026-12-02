@@ -28,3 +28,6 @@ cv:
         date: 2026-11
       - name: 2nd Place, DACON NH Investment Big Data Competition
         date: 2024-11
+    Academic Service:
+      - label: Conference Reviewer
+        details: ICLR, NeurIPS

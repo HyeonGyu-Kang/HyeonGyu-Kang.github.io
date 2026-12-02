@@ -2,7 +2,7 @@
 layout: default
 permalink: /blog/
 title: Blog
-nav: true
+nav: false # hidden from the navbar for now; set to true to show again
 nav_order: 3
 ---
 

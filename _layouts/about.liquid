@@ -5,11 +5,8 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
-        <span class="font-weight-bold">
-          {{- site.first_name }}
-          {{ site.middle_name }}
-          {{ site.last_name -}}
-        </span>
+        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.last_name }}
       {% else %}
         {{ site.title }}
       {% endif %}
@@ -95,6 +92,12 @@ layout: default
     {% if page.honors %}
       <h2 class="section-title">Honors &amp; Awards</h2>
       {% include honors.liquid %}
+    {% endif %}
+
+    <!-- Academic Service -->
+    {% if page.service %}
+      <h2 class="section-title">Academic Service</h2>
+      {% include service.liquid %}
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
