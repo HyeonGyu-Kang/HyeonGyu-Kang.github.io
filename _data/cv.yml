@@ -30,7 +30,10 @@ cv:
         start_date: 2018-02
         end_date: 2025-02
     Publications:
-      - title: "[C5] Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance"
+      # Legend line; kept as a publication entry because RenderCV needs one entry type per section
+      - title: "_\\* Equal contribution, † Co-corresponding authors_"
+        authors: []
+      - title: "**[C5] Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance**"
         authors:
           - "Jiwon Jeong\\*"
           - "Kyuil Sim\\*"
@@ -42,7 +45,7 @@ cv:
           - "Jinkyoo Park†"
         journal: AAAI 2027
         date: 2027
-      - title: "[C4] Posterior Inference in Latent Space for Scalable Constrained Black-box Optimization"
+      - title: "**[C4] Posterior Inference in Latent Space for Scalable Constrained Black-box Optimization**"
         authors:
           - "Kiyoung Om\\*"
           - "Kyuil Sim\\*"
@@ -52,7 +55,7 @@ cv:
         journal: NeurIPS 2026
         date: 2026
         summary: "[\\[Paper\\]](https://arxiv.org/abs/2507.00480)"
-      - title: "[C3] Aligning Few-Step Generative Models by Amortizing Sample-based Variational Inference"
+      - title: "**[C3] Aligning Few-Step Generative Models by Amortizing Sample-based Variational Inference**"
         authors:
           - "Jaewoo Lee\\*"
           - "**Hyeongyu Kang**\\*"
@@ -69,7 +72,7 @@ cv:
         journal: NeurIPS 2026
         date: 2026
         summary: "[\\[Paper\\]](https://arxiv.org/abs/2605.26552)"
-      - title: "[C2] Diffusion Alignment as Variational Expectation-Maximization"
+      - title: "**[C2] Diffusion Alignment as Variational Expectation-Maximization**"
         authors:
           - "Jaewoo Lee"
           - "Minsu Kim"
@@ -84,7 +87,7 @@ cv:
         journal: ICLR 2026
         date: 2026
         summary: "[\\[Paper\\]](https://arxiv.org/abs/2510.00502)"
-      - title: "[C1] Diffusion Fine-Tuning via Reparameterized Policy Gradient of the Soft Q-Function"
+      - title: "**[C1] Diffusion Fine-Tuning via Reparameterized Policy Gradient of the Soft Q-Function**"
         authors:
           - "**Hyeongyu Kang**\\*"
           - "Jaewoo Lee\\*"
@@ -94,7 +97,7 @@ cv:
         journal: ICLR 2026
         date: 2026
         summary: "[\\[Paper\\]](https://arxiv.org/abs/2512.04559)"
-      - title: "[P2] FestDPO: Few-step Generator Alignment with Direct Preference Optimization"
+      - title: "**[P2] FestDPO: Few-step Generator Alignment with Direct Preference Optimization**"
         authors:
           - "Jaewoo Lee\\*"
           - "Kyuil Sim\\*"
@@ -105,7 +108,7 @@ cv:
         journal: Preprint 2026
         date: 2026
         summary: "[\\[Paper\\]](https://arxiv.org/abs/2609.34673)"
-      - title: "[P1] Noise-Space Reward Alignment for Few-Step Generative Models"
+      - title: "**[P1] Noise-Space Reward Alignment for Few-Step Generative Models**"
         authors:
           - "Woocheol Shin"
           - "Taeyoung Yun"
