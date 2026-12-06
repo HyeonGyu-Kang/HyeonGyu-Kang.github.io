@@ -7,13 +7,7 @@
     {% else %}
       {% assign end = item.end_date | append: '-01' | date: '%b %Y' %}
     {% endif %}
-    {% assign logo = site.data.institution_logos[item.institution] %}
     <li class="education-item">
-      {% if logo %}
-        <div class="education-logo">
-          <img src="{{ logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
-        </div>
-      {% endif %}
       <div class="education-main">
         <div class="education-institution">{{ item.institution }}</div>
         <div class="education-degree">{{ item.degree }} in {{ item.area }}</div>

@@ -1,31 +1,129 @@
 cv:
   name: Hyeongyu Kang
   email: khg2000v@kaist.ac.kr
-  location: Daejeon, South Korea
 
   social_networks:
-    - network: GitHub
-      username: HyeonGyu-Kang
+    - network: Google Scholar
+      username: nS-33-wAAAAJ
+
+  # LinkedIn shown with a readable label instead of the raw profile id
+  custom_connections:
+    - fontawesome_icon: linkedin
+      placeholder: Hyeongyu Kang
+      url: https://www.linkedin.com/in/hgkang-678a98339
 
   sections:
+    Research Interests:
+      - I aim to build generative agents for sequential decision-making that are aligned with human goals and preferences. My research has focused on aligning diffusion and flow-based models with downstream rewards through reinforcement learning, variational inference, and guidance. Recently, I have become interested in agents that interact with the physical world, particularly in robotics.
     Education:
       - institution: Korea Advanced Institute of Science and Technology (KAIST)
-        location: Daejeon, South Korea
         url: https://gsds.kaist.ac.kr/
         area: Data Science
         degree: M.S.
         start_date: 2025-02
         end_date: 2027-02
+        summary: (Supervised by Jinkyoo Park)
       - institution: Korea University
-        location: Seoul, South Korea
         url: https://www.korea.ac.kr/
         area: Statistics
         degree: B.S.
         start_date: 2018-02
         end_date: 2025-02
+    Publications:
+      - title: "[C5] Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance"
+        authors:
+          - "Jiwon Jeong\\*"
+          - "Kyuil Sim\\*"
+          - "**Hyeongyu Kang**\\*"
+          - "Donghee Han"
+          - "Jaewoo Lee"
+          - "Taeyoung Yun"
+          - "Mun Yong Yi†"
+          - "Jinkyoo Park†"
+        journal: AAAI 2027
+        date: 2027
+      - title: "[C4] Posterior Inference in Latent Space for Scalable Constrained Black-box Optimization"
+        authors:
+          - "Kiyoung Om\\*"
+          - "Kyuil Sim\\*"
+          - "Taeyoung Yun\\*"
+          - "**Hyeongyu Kang**"
+          - "Jinkyoo Park"
+        journal: NeurIPS 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2507.00480)"
+      - title: "[C3] Aligning Few-Step Generative Models by Amortizing Sample-based Variational Inference"
+        authors:
+          - "Jaewoo Lee\\*"
+          - "**Hyeongyu Kang**\\*"
+          - "Dohyun Kim"
+          - "Kyuil Sim"
+          - "Woocheol Shin"
+          - "Minsu Kim"
+          - "Taeyoung Yun"
+          - "Jeongjae Lee"
+          - "Sanghyeok Choi"
+          - "Tabitha Edith Lee"
+          - "Jongchul Ye†"
+          - "Jinkyoo Park†"
+        journal: NeurIPS 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2605.26552)"
+      - title: "[C2] Diffusion Alignment as Variational Expectation-Maximization"
+        authors:
+          - "Jaewoo Lee"
+          - "Minsu Kim"
+          - "Sanghyeok Choi"
+          - "Inhyuck Song"
+          - "Sujin Yun"
+          - "**Hyeongyu Kang**"
+          - "Woocheol Shin"
+          - "Taeyoung Yun"
+          - "Kiyoung Om"
+          - "Jinkyoo Park"
+        journal: ICLR 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2510.00502)"
+      - title: "[C1] Diffusion Fine-Tuning via Reparameterized Policy Gradient of the Soft Q-Function"
+        authors:
+          - "**Hyeongyu Kang**\\*"
+          - "Jaewoo Lee\\*"
+          - "Woocheol Shin\\*"
+          - "Kiyoung Om"
+          - "Jinkyoo Park"
+        journal: ICLR 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2512.04559)"
+      - title: "[P2] FestDPO: Few-step Generator Alignment with Direct Preference Optimization"
+        authors:
+          - "Jaewoo Lee\\*"
+          - "Kyuil Sim\\*"
+          - "**Hyeongyu Kang**"
+          - "Kanghoon Lee"
+          - "Woocheol Shin"
+          - "Jinkyoo Park"
+        journal: Preprint 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2609.34673)"
+      - title: "[P1] Noise-Space Reward Alignment for Few-Step Generative Models"
+        authors:
+          - "Woocheol Shin"
+          - "Taeyoung Yun"
+          - "Jiwon Sung"
+          - "**Hyeongyu Kang**"
+          - "Jeongmin Park"
+          - "Jaewoo Lee"
+          - "Kyuil Sim"
+          - "Dohyun Kim"
+          - "Yutong He†"
+          - "Jinkyoo Park†"
+        journal: Preprint 2026
+        date: 2026
+        summary: "[\\[Paper\\]](https://arxiv.org/abs/2610.21125)"
     Honors and Awards:
       - name: Qualcomm Innovation Fellowship Korea (QIFK) 2026 Winner
         date: 2026-11
+        summary: "Paper: Diffusion Fine-Tuning via Reparameterized Policy Gradient of the Soft Q-Function"
       - name: 2nd Place, DACON NH Investment Big Data Competition
         date: 2024-11
     Academic Service:
