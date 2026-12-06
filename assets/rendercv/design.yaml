@@ -3,5 +3,33 @@ design:
   theme: classic
   page:
     size: a4
+    # tighter than the 0.7in default so the CV fits on one page
+    top_margin: 0.5in
+    bottom_margin: 0.5in
+    left_margin: 0.6in
+    right_margin: 0.6in
     show_footer: false
     show_top_note: false
+  typography:
+    # justified text, but never split a word across lines
+    alignment: justified-with-no-hyphenation
+  section_titles:
+    # default 0.5cm; more air between sections
+    space_above: 0.8cm
+  sections:
+    # default 1.2em; tightened to keep the CV on one page
+    space_between_regular_entries: 0.8em
+  entries:
+    # default 4.15cm; narrower right column leaves more room for titles and authors
+    date_and_location_width: 3cm
+  templates:
+    education_entry:
+      # same layout as the home page: institution, then "M.S. in Data Science" below it;
+      # an entry's `summary` (e.g. the advisor) follows on that same line
+      main_column: "**INSTITUTION**\nDEGREE in AREA SUMMARY\nHIGHLIGHTS"
+      degree_column:
+      date_and_location_column: DATE
+    publication_entry:
+      # venue + year (e.g. "AAAI 2027") on the right, "[Paper]" link (from `summary`) under the authors
+      main_column: "**TITLE**\nAUTHORS\nSUMMARY"
+      date_and_location_column: JOURNAL
