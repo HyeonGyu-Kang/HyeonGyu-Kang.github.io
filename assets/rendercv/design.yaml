@@ -15,7 +15,7 @@ design:
     alignment: justified-with-no-hyphenation
   section_titles:
     # default 0.5cm; more air between sections
-    space_above: 0.8cm
+    space_above: 0.65cm
   sections:
     # default 1.2em; tightened to keep the CV on one page
     space_between_regular_entries: 0.8em
@@ -31,5 +31,5 @@ design:
       date_and_location_column: DATE
     publication_entry:
       # venue + year (e.g. "AAAI 2027") on the right, "[Paper]" link (from `summary`) under the authors
-      main_column: "**TITLE**\nAUTHORS\nSUMMARY"
+      main_column: "TITLE\nAUTHORS\nSUMMARY" # titles are bolded in cv.yml itself
       date_and_location_column: JOURNAL
